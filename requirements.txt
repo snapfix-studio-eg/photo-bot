@@ -1,0 +1,11 @@
+python-telegram-bot>=22,<23
+Pillow
+numpy
+opencv-contrib-python-headless<4.11
+rembg
+onnxruntime
+arabic-reshaper
+python-bidi
+pytest
+pytest-asyncio
+imageio-ffmpeg
