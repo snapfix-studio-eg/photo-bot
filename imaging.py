@@ -397,6 +397,10 @@ LOOKS = {
 
 
 def apply_look(im, name):
+    import grading
+    if name in grading.ALL:
+        rgb, a = _split(im)
+        return _merge(grading.apply_preset(rgb, name), a)
     if name not in LOOKS:
         raise ImageError("الستايل ده مش موجود.")
     rgb, a = _split(im)
@@ -406,8 +410,9 @@ def apply_look(im, name):
 
 
 ADJUST = {
+    "pro": "✨ تحسين احترافي (واضح)", "max": "💥 تحسين قوي جداً",
     "b+": "☀️ سطوع +", "b-": "🌑 سطوع -", "c+": "◐ تباين +", "c-": "◑ تباين -",
-    "s+": "🎨 تشبع الألوان +", "s-": "⚪ تشبع الألوان -", "auto": "✨ تحسين تلقائي",
+    "s+": "🎨 تشبع الألوان +", "s-": "⚪ تشبع الألوان -", "auto": "🪄 تحسين تلقائي خفيف",
 }
 
 
@@ -415,6 +420,9 @@ def adjust(im, arg):
     if arg not in ADJUST:
         raise ImageError("الخيار ده مش موجود.")
     rgb, a = _split(im)
+    if arg in ("pro", "max"):
+        import grading
+        return _merge(grading.enhance(rgb, 1.0 if arg == "pro" else 1.7), a)
     if arg == "auto":
         out = ImageOps.autocontrast(rgb, cutoff=1)
         out = ImageEnhance.Color(out).enhance(1.1)
