@@ -1,0 +1,7 @@
+python-telegram-bot[webhooks]>=22,<23
+Pillow
+numpy<2.3
+opencv-contrib-python-headless<4.11
+arabic-reshaper
+python-bidi
+imageio-ffmpeg
