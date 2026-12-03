@@ -11,6 +11,7 @@ from telegram import InlineKeyboardButton as B, InlineKeyboardMarkup as M, Updat
 from telegram.ext import (Application, CallbackQueryHandler, CommandHandler,
                           ContextTypes, MessageHandler, filters)
 
+import grading as G
 import imaging as I
 import videoutil as V
 
@@ -62,6 +63,8 @@ def _labels(d, idx=0):
 def photo_menus():
     return {
         "looks": ("اختار الستايل 🎨", lambda: _grid(_labels(I.LOOKS), "x:look")),
+        "lr": ("بريسيتات لايت روم 🎞️ (قوية)", lambda: _grid(_labels(G.LIGHTROOM), "x:look")),
+        "iphone": ("فلاتر آيفون 📱", lambda: _grid(_labels(G.IPHONE), "x:look")),
         "filters": ("اختار الفلتر:", lambda: _grid(_labels(I.FILTERS), "x:filter")),
         "adjust": ("ضبط الصورة:", lambda: _grid(list(I.ADJUST.items()), "x:adj")),
         "rotate": ("تدوير وقلب:", lambda: _grid(list(I.ROTATE.items()), "x:rot")),
@@ -76,13 +79,15 @@ def photo_menus():
 
 def main_menu():
     rows = [
+        [B("✨ تحسين احترافي", callback_data="x:adj:pro"), B("💥 تحسين قوي", callback_data="x:adj:max")],
+        [B("🎞️ بريسيتات لايت روم", callback_data="m:lr"), B("📱 فلاتر آيفون", callback_data="m:iphone")],
         [B("🎨 ستايلات", callback_data="m:looks"), B("🖌️ فلاتر", callback_data="m:filters")],
         [B("☀️ ضبط الألوان", callback_data="m:adjust"), B("🔄 تدوير وقلب", callback_data="m:rotate")],
         [B("✂️ قص", callback_data="m:crop"), B("📐 المقاس", callback_data="m:resize")],
         [B("🖼️ إطار", callback_data="m:frame"), B("🌫️ تغبيش/حدة", callback_data="m:blur")],
         [B("📝 اكتب على الصورة", callback_data="a:caption"), B("💧 علامة مائية", callback_data="a:watermark")],
         [B("🪪 جواز/بروفايل", callback_data="m:id"), B("📤 تحويل/ضغط", callback_data="m:convert")],
-        [B("🔍 تحسين جودة 2x", callback_data="a:up2")],
+        [B("🔍 تكبير 2x (دقة أعلى)", callback_data="a:up2")],
     ]
     if not LIGHT:
         rows.insert(0, [B("✂️ شيل الخلفية", callback_data="a:rembg"), B("🔍 تحسين 4x (بطيء)", callback_data="a:up4")])
